@@ -90,7 +90,8 @@ public class Main<T> {
         etalase.add(new ProductDto("Baju Renang Muslimah", "Tebal", "XL", 250000, true));
 
 
-        // STEP 1
+        // STEP 1 - Consumer
+        System.out.println("step 1 skenario 1");
         Consumer<List<ProductDto>> displayCatalog = produkList -> {
             System.out.println("LIST PRODUK");
             for (ProductDto product : produkList) {
@@ -98,8 +99,10 @@ public class Main<T> {
             }
         };
         displayCatalog.accept(etalase);
+        System.out.println();
 
-        // STEP 2
+        // STEP 2 - Predicate
+        System.out.println("step 2 skenario 1");
         Predicate<ProductDto> modelSegitiga = product -> product.getCategory().equalsIgnoreCase("Segitiga");
         Predicate<ProductDto> modelBelalai = product -> product.getCategory().equalsIgnoreCase("Belalai");
         System.out.println("MODEL SEMPAK PILIHAN BAGUS");
@@ -111,7 +114,8 @@ public class Main<T> {
             }
         }
 
-        // BiPredicate
+        // STEP 3 - BiPredicate
+        System.out.println("step 3 skenario 1");
         ProductDto bagusSelectedUnderwear = null;
 
         BiPredicate<ProductDto, String> validateProduk = (product, size) -> product.getCategory().equalsIgnoreCase("segitiga") && product.getSize().equalsIgnoreCase(size);
@@ -121,8 +125,10 @@ public class Main<T> {
                 bagusSelectedUnderwear = product;
             }
         }
+        System.out.println();
 
-        // Function
+        // STEP 4 - Function
+        System.out.println("step 4 skenario 1");
         Function<ProductDto, String> sempakPrice = product -> product.getName() + "-" + product.getPrice();
         for (ProductDto product : etalase) {
             if (validateProduk.test(product, "L")) {
@@ -130,20 +136,25 @@ public class Main<T> {
             }
         }
 
-        // BiFunction
+        // STEP 5 - BiFunction
+        System.out.println("step 5 skenario 1");
         BiFunction<ProductDto, ProductDto, String> comparePrices = (p1, p2) -> {
             double difference = p2.getPrice() - p1.getPrice();
             return "selisih harga " + p1.getName() + " dan " + p2.getName() + " adalah: " + difference;
         };
         ProductDto sempakBelalai = etalase.get(1);
         System.out.println(comparePrices.apply(bagusSelectedUnderwear,sempakBelalai));
+        System.out.println();
 
-
-        // Predicate
+        // STEP 6 - Predicate
+        System.out.println("step 6 - skenario 1");
         Predicate<ProductDto> isTrending = product -> product.isTrending();
         System.out.println("apakah harga sempak segitiga bakal naik? " + isTrending.test(bagusSelectedUnderwear));
+        System.out.println();
 
-        // Supplier
+
+        // STEP 7 - Supplier
+        System.out.println("step 7 skenario 1");
         Supplier<ProductDto> bagusDecision = () -> etalase.get(1);
         Consumer<ProductDto> printReceipt = (product) -> {
             System.out.println("STRUK PEMBELIAN");
@@ -156,10 +167,12 @@ public class Main<T> {
 
         ProductDto finalProduct = bagusDecision.get();
         printReceipt.accept(finalProduct);
+        System.out.println();
 
 
         // SKENARIO 2
-        // STEP 1
+        // STEP 1 - Predicate,Function
+        System.out.println("step 1 skenario 2");
         Predicate<ProductDto> isThinMaterial = product -> product.getCategory().equalsIgnoreCase("Tipis");
         Function<List<ProductDto>, List<ProductDto>> filterThinProducts = allProducts -> {
             List<ProductDto> filteredList = new ArrayList<>();
@@ -176,16 +189,21 @@ public class Main<T> {
         for (ProductDto product : renaFilteredProducts) {
             System.out.println(product.getName());
         }
+        System.out.println();
 
-        // STEP 2
+        // STEP 2 - BiConsumer
+        System.out.println("step 2 skenario 1");
         BiConsumer<ProductDto, String> storeSuggestion = (product, reason) -> {
             System.out.println("ini saran saya mbak rena: " + product.getName());
             System.out.println("alasannya: " + reason);
         };
         ProductDto suggestedProduct = renaFilteredProducts.get(0);
         storeSuggestion.accept(suggestedProduct, "bahannya ringan cocok buat yang sexy kaya rena ");
+        System.out.println();
 
-        // STEP 3
+
+        // STEP 3 - Supplier, Consumer
+        System.out.println("step 3 skenario 2");
         Supplier<ProductDto> finalRecommendation = () -> suggestedProduct;
         Consumer<ProductDto> renaTakesProduct = product -> {
             System.out.println("rena setuju dan mengambil barang: " + product.getName());
@@ -193,13 +211,17 @@ public class Main<T> {
 
         ProductDto renaFinalChoice = finalRecommendation.get();
         renaTakesProduct.accept(renaFinalChoice);
+        System.out.println();
 
-        // STEP 4
+
+        // STEP 4 - Function,Consumer
+        System.out.println("step 4 skenario 2");
         Function<ProductDto, Double> checkPrice = product -> product.getPrice();
         Consumer<String> displayDialog = text -> System.out.println(text);
         Double finalPrice = checkPrice.apply(renaFinalChoice);
-        displayDialog.accept("rena bertanya: \"harganya berapa, pak?\"");
-        displayDialog.accept("pemilik Toko: \"harganya Rp" + finalPrice + " mbak.\"");
+        displayDialog.accept("rena bertanya: harganya berapa, pak?");
+        displayDialog.accept("pemilik Toko: harganya Rp" + finalPrice + " mbak.");
+        System.out.println();
 
     }
 
