@@ -74,6 +74,7 @@ public class Main<T> {
         // Lazy Method
         getNormalNotLazyMethod(args);
         getLazyMethod(args);
+        System.out.println();
 
 
 
@@ -113,6 +114,7 @@ public class Main<T> {
                 System.out.println("model belalai: " + product);
             }
         }
+        System.out.println();
 
         // STEP 3 - BiPredicate
         System.out.println("step 3 skenario 1");
